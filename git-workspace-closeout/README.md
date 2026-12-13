@@ -1,6 +1,6 @@
 # Git Workspace Closeout
 
-A Git closeout Skill with durable, independent consent for local snapshots and optional remote pushes, maintained in Workspace Skills Suite 1.1.0. It requires Python 3.10+ and Git; Bash is needed for the optional shell entrypoints. Start with [SKILL.md](SKILL.md).
+A Git closeout Skill with durable, independent consent for local snapshots and optional remote pushes, maintained in Workspace Skills Suite 1.1.1. It requires Python 3.10+ and Git; Bash is needed for the optional shell entrypoints. Start with [SKILL.md](SKILL.md).
 
 ## Before the first closeout
 

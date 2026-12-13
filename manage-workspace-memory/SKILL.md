@@ -2,7 +2,7 @@
 name: manage-workspace-memory
 description: "Maintain durable project workspaces across sessions: authority and directory design, progressive memory, maintenance at batch and phase boundaries (current/history separation, retention and retirement decisions, authorized cleanup of accumulated outputs), task-aware Skill/tool/MCP routing after phase changes or context recovery, status/index/DAG updates, SemVer identities, optional read-only Git recovery, and frozen handoffs. Compose with domain skills. Do not use for sorting unrelated folders, isolated file deletion, one-off notes, short-lived tasks, Git commits/pushes, or cloud/vector memory."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Manage Workspace Memory
@@ -130,7 +130,7 @@ At session close:
 4. rerun the optional Git read for tracked changes and bind the handoff to the final `HEAD`/working-tree state;
 5. update stable design or asset indexes only where their truth changed;
 6. append consequential decisions to history with evidence and supersession links;
-7. reassess affected directories, archive closed detail within authority, and keep current and historical routes distinct; resolve each affected scope as applied, retained, awaiting decision, or blocked, and state pending decisions to the user rather than only in a file;
+7. reassess affected directories, archive closed detail within authority, and keep current and historical routes distinct; resolve each affected scope as applied, retained, awaiting decision, or blocked, and state pending decisions at the start of the closing message ([Report Open Gaps First](#report-open-gaps-first)) rather than only in a file;
 8. test that a fresh session can resume through the three-hop read.
 
 After changing status, indexes, README files, audit pointers, or deployment metadata, perform one final physical-artifact check and rebind every recorded hash to the post-update authoritative artifact. An audit created before the final metadata edit is historical evidence, not the current handoff record. If authoritative rendering timed out or was unavailable, preserve that limitation explicitly instead of inheriting an older page count.
@@ -138,6 +138,17 @@ After changing status, indexes, README files, audit pointers, or deployment meta
 When an artifact is submitted or formally circulated, freeze its exact identity in current status and the asset index. Route new feedback to a new revision rather than silently mutating the submitted baseline, and record the trigger that would reopen or supersede it.
 
 When a tool, runtime, or host configuration is installed, moved, upgraded, or removed, decide its placement and record every dependency that lives outside the workspace root in the same session, following [External Dependencies and Placement](references/bootstrap-and-audit.md#external-dependencies-and-placement). A workspace copied to another machine must be rebuildable from that record.
+
+## Report Open Gaps First
+
+This applies to every report in a session that uses this Skill, not only to memory closure. When a task ends with anything unresolved, open the final report with it, before the results:
+
+- a file, source or input that was missing or could not be read;
+- a check that was skipped, failed or could not run, and what therefore stays unverified;
+- an assumption made in place of the user's input;
+- a decision only the user can make, with the options.
+
+Give each gap what it affects and what would close it. Raise a gap that blocks the next step when it appears, not only at the end. A gap recorded only in a status file, a log or the middle of a long report counts as unreported. When nothing is open, start with the results.
 
 ## Resolve Disagreement by Fact Type
 
@@ -255,7 +266,7 @@ Do not call the memory system complete until:
 - stable design is separated from transient progress and history;
 - moves, supersessions, and archived detail remain traceable;
 - affected subdirectories have been reassessed after batches, revision replacement, and phase closure; current artifacts are easy to identify, and any deferred organization has a concrete plan;
-- every scope affected by this session's events closed as applied, retained, awaiting decision, or blocked, and decisions awaiting the user were stated in the conversation;
+- every scope affected by this session's events closed as applied, retained, awaiting decision, or blocked, and decisions awaiting the user and other open gaps were stated at the start of the closing report;
 - any deletion removed exactly the planned set under applicable authority, unique or frozen items had verified recovery or were kept, and retained identities and live routes were rechecked afterwards;
 - privacy, frozen-archive, and public-release boundaries are explicit;
 - a no-change session leaves memory artifacts untouched, and read-only audits do not mutate the workspace;

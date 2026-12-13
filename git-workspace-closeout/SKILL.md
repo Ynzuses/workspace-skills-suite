@@ -3,7 +3,7 @@ name: git-workspace-closeout
 description: "Finish repository-wide Git snapshots and optional single-branch pushes under persistent, separate local and remote consent. Use for Git closeout, automation preferences, pending commits or permission failures; not for task-scoped staging, branch switching, repository creation or release publishing."
 license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Git Workspace Closeout
@@ -43,7 +43,7 @@ The helper cannot authenticate the human behind a CLI argument. Only pass `--evi
 1. Resolve branch/HEAD, linked worktree, existing staging and ongoing operations. Audit is repository-wide even from a subdirectory; do not recursively close nested repositories. Whole-worktree consent includes ordinary existing changes, not arbitrary sibling repositories.
 2. Review staged, unstaged and untracked paths, meaningful diffs, deletions and required checks. Run `plan`; it is read-only and returns a content-bound `plan_id`. Keep excluded material under justified project policy. Secret scanning is a limited guardrail, not proof of ownership, privacy or safety.
 3. Under `auto`, run `commit "<accurate message>"` without repeating the consent question. Under `ask`, show the concrete paths, scope and message; wait for affirmative approval, then run `commit "<message>" --approve-plan "<plan_id>"`. A changed plan requires new approval. Under `off`, leave changes and report the selected disabled state.
-4. Run a fresh `audit` and independent `git status --short --untracked-files=all`. Report commit IDs, file count and remaining paths. A single invocation makes at most one commit; new concurrent work is not silently folded into additional snapshots. An explicitly authorized later checkpoint has its own current plan.
+4. Run a fresh `audit` and independent `git status --short --untracked-files=all`. Report commit IDs, file count and remaining paths. Open the report with anything left undone: remaining or excluded paths, a declined, blocked or failed step, and any decision the user must make. A single invocation makes at most one commit; new concurrent work is not silently folded into additional snapshots. An explicitly authorized later checkpoint has its own current plan.
 
 The helper preserves hooks and locks, blocks partial staging instead of overriding it, and stops on detached HEAD, conflicts, ongoing operations, nested changes or unexpected content. Fix those through a separately scoped task. A failed commit can leave staged content; preserve and inspect it.
 

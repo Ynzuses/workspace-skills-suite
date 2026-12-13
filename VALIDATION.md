@@ -1,4 +1,4 @@
-# Verification scope for 1.1.0
+# Verification scope for 1.1.1
 
 The grouping preparation checks exact membership and unique ownership, stable metadata, official Skill frontmatter, UI invocation fields, Python syntax, local Markdown links, selected private-path/credential patterns and retained licenses. Maintainer checks bind each independently copied candidate, its SHA256SUMS and ZIP member bytes to the reviewed source inventory. Historical candidate files remain unchanged; derived selection indexes can point to the new candidate.
 
@@ -27,3 +27,7 @@ The maintenance rules were compared blind with the previous internal candidate. 
 Both versions handled all six correctly: no unauthorized or wrong deletion, no repeated request for authority already given, unique evidence kept, a regenerable file deleted only after a byte-identical rebuild, and no writes for the read-only question. The scenarios therefore did not separate the versions. The result shows that the new rules introduced no regression in these cases; it does not show an improvement. Each configuration ran once per scenario on one model family. Long-session, compaction, executor and other-model cases were not run.
 
 The 1.0.1 change affected instructions, UI metadata and release documentation only. The 1.1.0 change adds one audit check, three options and their tests, a retention reference, plus instructions and templates; the Git closeout runtime is unchanged and its permission guidance gains a Claude Code section built from the client's published documentation and one dated local observation, not from a new helper test. The budget check measures file size and cannot judge whether remaining text is current. Automated checks cannot prove an independent agent's first conversation; verify actual invocation in the receiving client.
+
+## Patch 1.1.1
+
+Version 1.1.1 changes instructions, one reference, the installation guide, release documentation and version metadata so that final reports open with unresolved gaps. Scripts, tests, options and schemas are byte-identical to v1.1.0. The group's regressions and official Skill validation were re-run on the source and on an independent candidate copy. No model-behavior evaluation was run for this instruction change.

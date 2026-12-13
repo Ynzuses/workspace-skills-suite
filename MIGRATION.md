@@ -28,3 +28,7 @@ Replace complete member directories using the new fixed tag. This documentation/
 ## 1.0.1 to 1.1.0
 
 Replace complete member directories using the new fixed tag. Member IDs, existing options and policy schemas are preserved. The workspace-memory audit adds a startup byte budget that is on by default: a status document, root instruction entry or memory index file above 32 KiB is reported and the audit exits with status 1. Move superseded snapshots to history, set a workspace-specific value with `--startup-budget-bytes`, or pass `0` to disable the check. Existing workspaces need no file changes to keep working; the new register for dependencies outside the root is filled in when a tool is next installed, moved or removed. The maintenance outcomes and retention rules apply from the next session that closes a batch or phase; they never delete anything without applicable authority. The audit's new `--entry` and `--exclude` options are opt-in, and its JSON output gains a `scope` object. `git-workspace-closeout` keeps its helper, commands and private policy location (`codex-closeout/` inside the Git directory, unchanged for every host); only its permission guidance was extended to Claude Code.
+
+## 1.1.0 to 1.1.1
+
+Replace complete member directories using the new fixed tag. Member IDs, options and schemas are preserved; only instructions and documentation changed, so that final reports open with unresolved gaps.

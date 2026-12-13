@@ -30,8 +30,8 @@ There is no preselected consent policy. Installation starts no service and choos
 Run this from the project where you want to use the group:
 
 ```sh
-npx skills@1.7.4 add https://github.com/Ynzuses/workspace-skills-suite/tree/v1.1.0 --skill "*" --agent codex
-npx skills@1.7.4 add https://github.com/Ynzuses/workspace-skills-suite/tree/v1.1.0 --skill "*" --agent claude-code
+npx skills@1.7.4 add https://github.com/Ynzuses/workspace-skills-suite/tree/v1.1.1 --skill "*" --agent codex
+npx skills@1.7.4 add https://github.com/Ynzuses/workspace-skills-suite/tree/v1.1.1 --skill "*" --agent claude-code
 ```
 
 Each line selects every member for one agent (Codex or Claude Code) and defaults to the current project. Add `--list` to inspect available members or `--global` for user-wide installation. Use `--skill <skill-name>` to select one member, or choose another supported target such as `--agent claude-code`. Keep the first installation interactive so you can review its destination. Use `--copy` if symbolic links are unavailable.
